@@ -1,0 +1,52 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports: ['127.0.0.1:8000:8000']
+    healthcheck:
+      test: ['CMD','python','-c','import urllib.request; urllib.request.urlopen("http://localhost:8000/health",timeout=3)']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    environment:
+      API_URL: http://api:8000
+    ports: ['127.0.0.1:8501:8501']
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD','python','-c','import urllib.request; urllib.request.urlopen("http://localhost:8501/_stcore/health",timeout=3)']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  tracking:
+    image: taxflow-tracking:local
+    build:
+      context: .
+      dockerfile: Dockerfile.tracking
+    command: ['mlflow','server','--host','0.0.0.0','--port','5000','--backend-store-uri','sqlite:////tracking/mlflow.db','--artifacts-destination','/tracking/artifacts','--allowed-hosts','tracking,tracking:5000,localhost,localhost:5000,127.0.0.1,127.0.0.1:5000']
+    ports: ['127.0.0.1:5000:5000']
+    volumes: ['tracking_data:/tracking']
+    healthcheck:
+      test: ['CMD','python','-c','import urllib.request; urllib.request.urlopen("http://localhost:5000/health",timeout=3)']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+  tracking-init:
+    pull_policy: never
+    image: taxflow-tracking:local
+    environment:
+      MLFLOW_TRACKING_URI: http://tracking:5000
+    command: ['python','tracking/publish.py']
+    depends_on:
+      tracking:
+        condition: service_healthy
+    restart: 'no'
+volumes:
+  tracking_data:

@@ -1,0 +1,8 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements-tracking.txt ./
+RUN pip install --no-cache-dir -r requirements-tracking.txt
+COPY tracking ./tracking
+COPY artifacts ./artifacts
+COPY data ./data
+COPY taxflow ./taxflow

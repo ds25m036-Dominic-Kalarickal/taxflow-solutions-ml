@@ -1,0 +1,110 @@
+{
+  "baseline_heuristic": {
+    "accuracy": 0.6733333333333333,
+    "average_precision": 0.39875440230320813,
+    "brier": 0.32666666666666666,
+    "confusion_matrix": [
+      [
+        560,
+        319
+      ],
+      [
+        73,
+        248
+      ]
+    ],
+    "f1": 0.5585585585585585,
+    "f2": 0.6699081577525662,
+    "precision": 0.43738977072310403,
+    "recall": 0.7725856697819314,
+    "review_rate": 0.4725,
+    "roc_auc": 0.7048366346634345
+  },
+  "baseline_prior": {
+    "accuracy": 0.7325,
+    "average_precision": 0.2675,
+    "brier": 0.1959438271604938,
+    "confusion_matrix": [
+      [
+        879,
+        0
+      ],
+      [
+        321,
+        0
+      ]
+    ],
+    "f1": 0.0,
+    "f2": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "review_rate": 0.0,
+    "roc_auc": 0.5
+  },
+  "cv_average_precision": 0.6098804464630606,
+  "dataset_sha256": "f7bcc84fca921c30da6b6650de331f6588663a4258485d0eb36bab5c75c71fc2",
+  "dataset_version": "synthetic-v1",
+  "features": [
+    "amount_eur",
+    "payment_type",
+    "cross_border",
+    "certificate_status",
+    "contract_complete",
+    "vendor_data_complete",
+    "vendor_age_days",
+    "previous_exceptions",
+    "days_to_payment"
+  ],
+  "model_sha256": "c0f46a8941b5fc5b1ade44708c7f373823964e81dce1d64850577f897c8ec982",
+  "model_version": "taxflow-c0f46a8941b5",
+  "parameters": {
+    "C": 0.1,
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "positive_rate": 0.2678333333333333,
+  "rows": 6000,
+  "seed": 42,
+  "selected_model": "logistic",
+  "selected_trial": "logistic-01",
+  "selection_metric": "mean CV average precision",
+  "split_sha256": "f3ad82fb975608aa4b936d74634c3fae22da906cd329a4ad77ac27778d9180c9",
+  "splits": {
+    "test": 1200,
+    "train": 3600,
+    "validation": 1200
+  },
+  "synthetic": true,
+  "target": "needs_review",
+  "test": {
+    "accuracy": 0.525,
+    "average_precision": 0.6457583719281044,
+    "brier": 0.14649934257574954,
+    "confusion_matrix": [
+      [
+        339,
+        540
+      ],
+      [
+        30,
+        291
+      ]
+    ],
+    "f1": 0.5052083333333334,
+    "f2": 0.6879432624113475,
+    "precision": 0.35018050541516244,
+    "recall": 0.9065420560747663,
+    "review_rate": 0.6925,
+    "roc_auc": 0.8004848330196805
+  },
+  "threshold": 0.14,
+  "threshold_selection": "validation F2",
+  "training_source_sha256": "315f806785577c93ca1f689dc29aee1c33ffef2921221dc93d7d7ae49bb3fab4",
+  "versions": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "python": "3.13.5",
+    "scikit-learn": "1.8.0"
+  }
+}
